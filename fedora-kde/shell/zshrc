@@ -79,6 +79,10 @@ zmodload zsh/complist
 
 bindkey -e
 
+# Ctrl+Backspace — delete the previous word (Foot sends Ctrl+W).
+bindkey -M emacs '^W' backward-kill-word
+bindkey -M emacs '^H' backward-kill-word
+
 # ESC ESC — toggle sudo on the current command line.
 sudo-command-line() {
   [[ -z "$BUFFER" ]] && zle up-history
