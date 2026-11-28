@@ -16,7 +16,6 @@
 # 1. Environment
 # ============================================================
 
-export PATH="$HOME/.local/bin:$HOME/bin:$HOME/.opencode/bin:$PATH"
 
 # Default editor: neovim.
 export EDITOR="nvim"
@@ -78,18 +77,7 @@ zmodload zsh/complist
 # 4. Key Bindings
 # ============================================================
 
-bindkey -v
-
-# Sync terminal cursor shape with vi mode (foot honors DECSCUSR).
-function zle-keymap-select {
-  case $KEYMAP in
-    vicmd)      print -n '\e[2 q' ;;  # steady block — normal mode
-    viins|main) print -n '\e[6 q' ;;  # steady beam  — insert mode
-  esac
-}
-zle -N zle-keymap-select
-zle-line-init() { zle-keymap-select }
-zle -N zle-line-init
+bindkey -e
 
 # ESC ESC — toggle sudo on the current command line.
 sudo-command-line() {
@@ -99,14 +87,10 @@ sudo-command-line() {
 zle -N sudo-command-line
 
 bindkey -M emacs '\e\e' sudo-command-line
-bindkey -M viins '\e\e' sudo-command-line
-bindkey -M vicmd '\e\e' sudo-command-line
 
 # History search by prefix.
 bindkey -M emacs '^[[A' history-search-backward
 bindkey -M emacs '^[[B' history-search-forward
-bindkey -M viins '^[[A' history-search-backward
-bindkey -M viins '^[[B' history-search-forward
 
 # ============================================================
 # 5. Prompt
@@ -307,3 +291,12 @@ alias rgf='rg --files'
 # Syntax highlighting must load last to wrap all widgets defined above.
 [[ -r "$HOME/.zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" ]] && \
   source "$HOME/.zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
+
+eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv zsh)"
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/akshay/.local/bin:$PATH"
+
+# opencode
+export PATH=/home/akshay/.opencode/bin:$PATH
